@@ -55,7 +55,7 @@ What this means for trade: selling this fish into the EU is closed for now, so a
 
 | File | What it does |
 |---|---|
-| `data/sources.csv` | The public source register: 100 sources with title, publisher, link, dates, type and grade |
+| `data/sources.csv` | The public source register: 102 sources with title, publisher, link, dates, type and grade |
 | `scripts/count_grades.py` | Counts sources per grade |
 | `scripts/check_sources.py` | Quality control: flags missing links, dates, grades or duplicate IDs |
 | `scripts/make_chart.py` | Redraws the evidence chart from the data |
