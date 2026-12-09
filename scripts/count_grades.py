@@ -9,7 +9,10 @@ counts = {"A": 0, "B": 0, "C": 0, "D": 0}
 with open("data/sources.csv", newline="", encoding="utf-8") as f:
     for row in csv.DictReader(f):
         grade = row["quality_rating_A_to_D"].strip()
-        letter = grade[0]          # "B+" becomes "B", "A (for official position)" becomes "A"
+        letter = grade[:1]         # "B+" becomes "B", "A (for official position)" becomes "A"
+        if letter not in counts:   # empty cell or unknown grade: warn instead of crashing
+            print(f"Skipped {row['source_id']}: grade is '{grade}'")
+            continue
         counts[letter] += 1
 
 total = sum(counts.values())
