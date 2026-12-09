@@ -51,6 +51,27 @@ What this means for trade: selling this fish into the EU is closed for now, so a
 * **Field questions** prepared in advance, one guide per group (sellers, buyers, officials), with ethics rules: consent first, no names kept, stop if anyone is put at risk.
 * **Registers** in plain CSV files: sources, claims, unread leads, contradictions and open questions, so the work can be checked and updated.
 
+## Data and scripts
+
+| File | What it does |
+|---|---|
+| `data/sources.csv` | The public source register: 100 sources with title, publisher, link, dates, type and grade |
+| `scripts/count_grades.py` | Counts sources per grade |
+| `scripts/check_sources.py` | Quality control: flags missing links, dates, grades or duplicate IDs |
+| `scripts/make_chart.py` | Redraws the evidence chart from the data |
+
+Run them from the repo folder:
+
+```
+python3 scripts/count_grades.py
+python3 scripts/check_sources.py
+python3 scripts/make_chart.py
+```
+
+## How this was built
+
+Research assisted by AI (searching and first drafts). I set the questions and the evidence rules, check the sources, run the scripts and maintain the data.
+
 ## What I learned
 
 * Reading a law summary is not reading the law. I note exactly what I read.
