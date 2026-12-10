@@ -31,7 +31,7 @@ Two articles repeating the same ministry statement count as one source, not two.
 **4. Unknowns are written down.**
 What we could not find is listed, with the next step to find it. Gaps are part of the result.
 
-![Evidence quality chart](evidence_quality.png)
+![Evidence quality chart](figures/evidence_quality.png)
 
 ## Example of a claim record
 
@@ -53,12 +53,14 @@ What this means for trade: selling this fish into the EU is closed for now, so a
 
 ## Data and scripts
 
-| File | What it does |
-|---|---|
-| `data/sources.csv` | The public source register: 102 sources with title, publisher, link, dates, type and grade |
-| `scripts/count_grades.py` | Counts sources per grade |
-| `scripts/check_sources.py` | Quality control: flags missing links, dates, grades or duplicate IDs |
-| `scripts/make_chart.py` | Redraws the evidence chart from the data |
+```
+data/sources.csv         public source register: 102 sources with title, publisher, link, dates, type and grade
+figures/                 charts drawn from the data
+scripts/count_grades.py  counts sources per grade
+scripts/check_sources.py quality control: missing links, dates, grades, duplicate IDs
+scripts/make_chart.py    redraws the evidence chart from the data
+scripts/check_privacy.py blocks personal data and hidden metadata before anything is published
+```
 
 Run them from the repo folder:
 
@@ -67,6 +69,8 @@ python3 scripts/count_grades.py
 python3 scripts/check_sources.py
 python3 scripts/make_chart.py
 ```
+
+The privacy and data checks also run automatically on every change. See [SECURITY.md](SECURITY.md).
 
 ## How this was built
 
