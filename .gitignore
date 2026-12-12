@@ -1,1 +1,39 @@
+# System files (Mac, Windows, Linux)
 .DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+*~
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets and private material: never public
+.env
+.env.*
+*.pem
+*.key
+*.p12
+private/
+drafts/
+*_private.*
+
+# Office files, archives and databases: share as PDF or CSV only
+*.docx
+*.xlsx
+*.pptx
+*.doc
+*.xls
+*.zip
+*.sqlite
+*.db

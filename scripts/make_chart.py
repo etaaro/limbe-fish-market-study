@@ -1,16 +1,15 @@
 # make_chart.py
-# Draws evidence_quality.png: number of sources per grade.
+# Draws figures/evidence_quality.png: number of sources per grade.
 # Needs matplotlib once:  python3 -m pip install matplotlib
-# Run it from the repo folder:  python3 scripts/make_chart.py
+# Run it from anywhere:  python3 scripts/make_chart.py
 
-import csv
 import matplotlib.pyplot as plt
 
-counts = {"A": 0, "B": 0, "C": 0, "D": 0}
-with open("data/sources.csv", newline="", encoding="utf-8") as f:
-    for row in csv.DictReader(f):
-        counts[row["quality_rating_A_to_D"].strip()[0]] += 1
+from count_grades import REPO, count_grades   # same counting rule as count_grades.py
 
+OUT = REPO / "figures" / "evidence_quality.png"
+
+counts = count_grades()
 labels = ["A\nOfficial or primary", "B\nResearch or trade press",
           "C\nGeneral press or old data", "D\nLeads only"]
 values = list(counts.values())
@@ -34,5 +33,6 @@ fig.text(0.01, 0.01, "Data: data/sources.csv. D sources are leads, never cited f
          color="#666666", fontsize=8)
 
 plt.tight_layout(rect=(0, 0.04, 1, 1))
-plt.savefig("evidence_quality.png", facecolor="white")
-print("Saved evidence_quality.png")
+# metadata={"Software": None} keeps the image free of hidden text fields
+plt.savefig(OUT, facecolor="white", metadata={"Software": None})
+print(f"Saved {OUT.relative_to(REPO)}")

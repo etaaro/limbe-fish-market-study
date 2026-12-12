@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs before every commit. Turn it on once with:
+#   git config core.hooksPath .githooks
+python3 scripts/check_privacy.py || exit 1
+python3 scripts/check_sources.py > /dev/null || { echo "Source register has problems: run python3 scripts/check_sources.py"; exit 1; }
